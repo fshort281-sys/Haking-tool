@@ -1,0 +1,251 @@
+I'll provide you with the HTML, CSS, and JavaScript code for your hacking-themed "Monster" website. This is a complete implementation you can use directly:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster | God of Server</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00ff41;
+            --secondary-color: #0a0a0a;
+            --text-color: #ffffff;
+            --accent-color: #ff00ff;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background-color: #000;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-terminal {
+            width: 500px;
+            max-width: 90%;
+            height: 300px;
+            background-color: #111;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .terminal-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .red { background-color: #ff5f56; }
+        .yellow { background-color: #ffbd2e; }
+        .green { background-color: #27c93f; }
+
+        .terminal-content {
+            text-align: left;
+            height: calc(100% - 40px);
+            overflow-y: auto;
+        }
+
+        .terminal-line {
+            margin-bottom: 5px;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background-color: var(--primary-color);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Matrix Background */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 20px 50px;
+            background-color: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateX(5px);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .glitch {
+            font-size: 5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            color: var(--primary-color);
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            animation: glitch-anim 2s infinite linear alternate-reverse;
+            color: #00ffff;
+            z-index: -1;
+        }
+
+        .glitch::after {
+            animation: glitch-anim2 1.5s infinite linear alternate-reverse;
+            color: #ff00ff;
+            z-index: -2;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(42px, 9999px, 44px, 0); transform: translate(0); }
+            5% { clip: rect(12px, 9999px, 59px, 0); transform: translate(-5px, -5px); }
+            10% { clip: rect(48px, 9999px, 29px, 0); transform: translate(5px, 5px); }
+            15% { clip: rect(42px, 9999px, 73px, 0); transform: translate(-5px, 5px); }
+            20% { clip: rect(63px, 9999px, 27px, 0); transform: translate(5px, -5px); }
+            25% { clip: rect(34px, 9999px, 55px, 0); transform: translate(-5px, -5px); }
+            30% { clip: rect(86px, 9999px, 73px, 0); transform: translate(5px, 5px); }
+            35% { clip: rect(20px, 9999px, 20px, 0); transform: translate(-5px, 5px); }
+            40% { clip: rect(26px, 9999px, 60px, 0); transform: translate(5px, -5px); }
+            45% { clip: rect(25px, 9999px, 66px, 0); transform: translate(-5px, -5px); }
+            50% { clip: rect(57px, 9999px, 98px, 0); transform: translate(5px, 5px); }
+            55% { clip: rect(5px, 9999px, 46px, 0); transform: translate(-5px, 5px); }
+            60% { clip: rect(82px, 9999px, 31px, 0); transform: translate(5px, -5px); }
+            65% { clip: rect(54px, 9999px, 27px, 0); transform: translate(-5px, -5px); }
+            70% { clip: rect(28px, 9999px, 99px, 0); transform: translate(5px, 5px); }
+            75% { clip: rect(45px, 9999px, 69px, 0); transform: translate(-5px, 5px); }
+            80% { clip: rect(23px, 9999px, 85px, 0); transform: translate(5px, -5px); }
+            85% { clip: rect(54px, 9999px, 84px, 0); transform: translate(-5px, -5px); }
+            90% { clip: rect(45px, 9999px, 47px, 0); transform: translate(5px, 5px); }
+            95% { clip: rect(37px, 9999px, 20px,
